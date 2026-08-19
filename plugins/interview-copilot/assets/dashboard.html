@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="interview-token" content="__TOKEN__">
+  <title>面试助手</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span><span></span></div>
+      <div><strong>面试助手</strong><small>INTERVIEW COPILOT</small></div>
+    </div>
+
+    <button id="new-position" class="new-position"><span>＋</span> 新建招聘岗位</button>
+
+    <nav class="main-nav" aria-label="主导航">
+      <button data-section="overview" class="active"><span class="nav-icon">⌂</span><span>工作台</span></button>
+      <button data-section="candidates"><span class="nav-icon">◎</span><span>候选人</span><b id="candidate-count">0</b></button>
+      <button data-section="interviews"><span class="nav-icon">▣</span><span>面试安排</span><b id="interview-count">0</b></button>
+    </nav>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label"><span>招聘岗位</span><button id="position-shortcut" title="新建岗位">＋</button></div>
+      <div id="positions" class="position-nav"></div>
+    </div>
+
+    <div class="system-card">
+      <div class="system-line"><span id="tmeet-dot" class="system-dot"></span><div><strong>腾讯会议 CLI</strong><small id="tmeet-status">检查中</small></div></div>
+      <div class="privacy-line"><span>◇</span><small>本地保存 · 不上传云端</small></div>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div><p class="kicker" id="breadcrumb">招聘工作台</p><h1 id="page-title">面试流程总览</h1></div>
+      <div class="top-actions"><span class="today" id="today"></span><button id="refresh" class="icon-button" title="刷新">↻</button></div>
+    </header>
+    <div id="notice" aria-live="polite"></div>
+    <section id="content"></section>
+    <footer>AI 只整理岗位相关证据，最终判断由招聘人员完成。</footer>
+  </main>
+
+  <dialog id="position-dialog">
+    <form id="position-form">
+      <div class="dialog-head"><span class="dialog-icon">◇</span><div><p class="kicker">NEW POSITION</p><h2>创建招聘岗位</h2></div></div>
+      <label>岗位名称<input name="title" placeholder="例如：高级产品经理" required></label>
+      <label>岗位 JD<textarea name="jd_text" rows="12" placeholder="粘贴岗位职责、任职要求和加分项…" required></textarea></label>
+      <p class="form-tip">保存后，回到 Codex 生成统一评分标准。</p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close>取消</button><button class="primary">保存岗位</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="candidate-dialog">
+    <form id="candidate-form">
+      <div class="dialog-head"><span class="dialog-icon">↑</span><div><p class="kicker">ADD CANDIDATE</p><h2>添加候选人</h2></div></div>
+      <input name="position_id" type="hidden">
+      <label>候选人姓名<input name="name" placeholder="输入姓名" required></label>
+      <label class="file-field"><span>简历文件</span><input name="resume" type="file" accept=".pdf,.docx,.txt,.md" required><small>支持 PDF、DOCX、TXT 和 Markdown，最大20MB</small></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close>取消</button><button class="primary">上传简历</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="meeting-dialog">
+    <form id="meeting-form">
+      <div class="dialog-head"><span class="dialog-icon">▣</span><div><p class="kicker">TENCENT MEETING</p><h2>安排候选人面试</h2></div></div>
+      <input name="candidate_id" type="hidden">
+      <label>会议名称<input name="subject" required></label>
+      <div class="form-grid"><label>开始时间<input name="start_at" type="datetime-local" required></label><label>结束时间<input name="end_at" type="datetime-local" required></label></div>
+      <label class="consent"><input name="consent" type="checkbox" required><span><strong>已完成候选人告知</strong><small>会议将录制、转写，并用于辅助面试评估</small></span></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close>取消</button><button class="primary">创建腾讯会议</button></div>
+    </form>
+  </dialog>
+
+  <script src="/assets/dashboard.js"></script>
+</body>
+</html>

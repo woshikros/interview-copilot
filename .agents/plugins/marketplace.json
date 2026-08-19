@@ -1,0 +1,20 @@
+{
+  "name": "interview-copilot-local",
+  "interface": {
+    "displayName": "面试助手插件"
+  },
+  "plugins": [
+    {
+      "name": "interview-copilot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/interview-copilot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

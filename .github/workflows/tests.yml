@@ -1,0 +1,23 @@
+name: Tests and privacy checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile
+        run: python -m compileall plugins/interview-copilot/scripts
+      - name: Unit tests
+        run: python -m unittest discover -s plugins/interview-copilot/tests -v
+      - name: Privacy scan
+        shell: pwsh
+        run: |
+          $blocked = Get-ChildItem -Recurse -File | Where-Object { $_.Extension -in '.db','.sqlite','.pdf','.docx' }
+          if ($blocked) { $blocked | ForEach-Object { Write-Error "Sensitive artifact: $($_.FullName)" }; exit 1 }
