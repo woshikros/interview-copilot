@@ -73,7 +73,9 @@ function render() {
 }
 
 function updateChrome() {
-  $('#today').textContent = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', weekday: 'short' }).format(new Date());
+  $('#today').textContent = new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
+  }).format(new Date());
   $('#candidate-count').textContent = state.candidates.length;
   $('#interview-count').textContent = state.interviews.length;
   const tmeetReady = Boolean(state.system?.tmeet_available);
